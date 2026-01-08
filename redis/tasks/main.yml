@@ -1,0 +1,22 @@
+---
+- name: Install Redis on Ubuntu/Debian
+  apt:
+    name: redis-server
+    state: present
+    update_cache: yes
+
+- name: Copy Redis configuration file using template
+  template:
+    src: redis.conf.j2
+    dest: /etc/redis/redis.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart Redis
+
+
+- name: Ensure Redis service is enabled and running
+  service:
+    name: redis-server
+    enabled: yes
+    state: started

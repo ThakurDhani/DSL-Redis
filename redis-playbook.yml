@@ -1,0 +1,6 @@
+---
+- name: Configure Redis in Middleware - Dev environment
+  hosts: aws_ec2
+  become: yes
+  roles:
+    - redis
